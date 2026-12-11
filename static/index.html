@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Triage Assistant</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="container">
+
+    <header>
+        <h1>Ticket Triage Assistant</h1>
+        <p>Automated customer support classification and routing</p>
+    </header>
+
+    <section class="card">
+        <h2>Submit a Support Ticket</h2>
+        <input id="ticketId" placeholder="Ticket ID (optional)">
+        <textarea id="message" placeholder="Enter customer support message..."></textarea>
+        <button onclick="triageTicket()">Triage Ticket</button>
+        <button onclick="loadSample()">Load Sample Ticket</button>
+        <p id="status"></p>
+    </section>
+
+    <section class="card">
+        <h2>Batch Processing</h2>
+        <p>Upload a CSV file containing a column named <strong>message</strong>.</p>
+        <input type="file" id="csvFile" accept=".csv">
+        <button onclick="uploadCSV()">Process CSV</button>
+        <p id="batchStatus"></p>
+        <div id="batchResults"></div>
+    </section>
+
+    <section class="card" id="result" hidden>
+        <h2>Classification Results</h2>
+        <div class="results">
+            <p>Ticket ID: <strong id="resultId"></strong></p>
+            <p>Category: <strong id="category"></strong></p>
+            <p>Priority: <strong id="priority"></strong></p>
+            <p>Sentiment: <strong id="sentiment"></strong></p>
+            <p>Assigned Team: <strong id="team"></strong></p>
+        </div>
+
+        <h3>Drafted Reply</h3>
+        <textarea id="reply"></textarea>
+        <button onclick="saveReply()">Save Reply</button>
+        <button onclick="copyReply()">Copy Reply</button>
+        <p id="replyStatus"></p>
+    </section>
+
+    <section class="card" id="analytics">
+        <h2>Ticket Analytics</h2>
+        <div id="analyticsData">Loading analytics...</div>
+        <button onclick="loadAnalytics()">Refresh Analytics</button>
+    </section>
+
+    <section class="card">
+        <h2>Recent Tickets</h2>
+        <button onclick="loadTickets()">Refresh Tickets</button>
+        <div id="ticketHistory"></div>
+    </section>
+
+    <footer>Customer Support Ticket Triage System</footer>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
